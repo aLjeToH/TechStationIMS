@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.MVVM.View.Modal.ExitFromUserView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Modal"
+             mc:Ignorable="d" 
+             d:DesignHeight="250" d:DesignWidth="320"
+             Background="Transparent">
+
+    <Grid>
+        <Border Background="#272537"
+                BorderThickness="0">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Text -->
+                <TextBlock Style="{StaticResource DeleteTextStyle}"
+                           Text="{Binding Message}"/>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <Button Style="{StaticResource YesFormButtonStyle}"
+                            Command="{Binding ExitFromUserCommand}"
+                            Margin="0 0 30 30"/>
+
+                    <Button Style="{StaticResource NoFormButtonStyle}"
+                            Command="{Binding CancelExitFromUserCommand}"
+                            Margin="30 0 0 30"/>
+
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

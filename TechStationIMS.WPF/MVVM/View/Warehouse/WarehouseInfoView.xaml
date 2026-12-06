@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.MVVM.View.Warehouse.WarehouseInfoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Warehouse"
+             xmlns:converters="clr-namespace:TechStationIMS.WPF.Converters"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="57"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0"
+                   Text="Інформація по складу"
+                   Style="{StaticResource TitleTextStyle}"/>
+
+        <!-- Tab buttons -->
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0 10 0 0"
+                    HorizontalAlignment="Left"
+                    Visibility="{Binding IsButtonsVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+
+            <RadioButton Content="Запаси"
+                         Style="{StaticResource TabButtonStyle}"
+                         Command="{Binding SelectWarehouseStockTabCommand}"
+                         IsChecked="{Binding CurrentTab, Converter={StaticResource StringToBoolConverter}, ConverterParameter=WarehouseStockTable}"/>
+
+            <RadioButton Content="Комірки"
+                         Style="{StaticResource TabButtonStyle}"
+                         Command="{Binding SelectWarehouseCellsTabCommand}"
+                         IsChecked="{Binding CurrentTab, Converter={StaticResource StringToBoolConverter}, ConverterParameter=WarehouseCellsTable}"/>
+
+            <RadioButton Content="Партії"
+                         Style="{StaticResource TabButtonStyle}"
+                         Command="{Binding SelectPartBatchesTabCommand}"
+                         IsChecked="{Binding CurrentTab, Converter={StaticResource StringToBoolConverter}, ConverterParameter=PartBatchesTable}"/>
+
+            <RadioButton Content="Зони складу"
+                         Style="{StaticResource TabButtonStyle}"
+                         Command="{Binding SelectWarehouseZonesTabCommand}"
+                         IsChecked="{Binding CurrentTab, Converter={StaticResource StringToBoolConverter}, ConverterParameter=WarehouseZonesTable}"/>
+
+            <RadioButton Content="Переміщення"
+                         Style="{StaticResource TabButtonStyle}"
+                         Command="{Binding SelectPartMovementTabCommand}"
+                         IsChecked="{Binding CurrentTab, Converter={StaticResource StringToBoolConverter}, ConverterParameter=PartMovementTable}"/>
+
+        </StackPanel>
+
+        <!-- Data grids -->
+        <ContentControl Grid.RowSpan="3"
+                        Content="{Binding TableNavigation.CurrentTable}"/>
+
+    </Grid>
+</UserControl>

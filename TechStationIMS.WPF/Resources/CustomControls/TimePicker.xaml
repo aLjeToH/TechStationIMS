@@ -1,0 +1,108 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.Resources.CustomControls.TimePicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.Resources.CustomControls"
+             xmlns:Icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             mc:Ignorable="d" 
+             Focusable="True"
+             d:DesignHeight="50" d:DesignWidth="120">
+
+    <Border Style="{StaticResource BorderTextBoxFormStyle}"
+        Width="100"
+        VerticalAlignment="Center">
+        <Grid>
+            <TextBox x:Name="TimeTextBox"
+                 Style="{StaticResource TextBoxFormStyle}"
+                 MaxLength="5"
+                 PreviewTextInput="OnPreviewTextInput"
+                 HorizontalAlignment="Left"
+                 Text="{Binding Time, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 VerticalAlignment="Center"
+                 Width="45"
+                 Margin="10 0 0 0"/>
+
+            <StackPanel Orientation="Vertical"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="0 0 28 0">
+
+                <Button Width="15" Height="10" Padding="0" Click="IncreaseTime"
+                        Background="Transparent"
+                        PreviewMouseDown="IncreaseTime_PreviewMouseDown" 
+                        PreviewMouseUp="IncreaseTime_PreviewMouseUp"
+                        BorderThickness="0">
+
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+                                            <Grid>
+                                                <Path x:Name="ArrowPath" Data="M 0 7 L 7 0 L 14 7" 
+                                      Stroke="DarkGray" StrokeThickness="0" Fill="DarkGray"
+                                      VerticalAlignment="Center" HorizontalAlignment="Center" Width="14" Height="7"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ArrowPath" Property="Fill" Value="White"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="ArrowPath" Property="Fill" Value="DimGray"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button Width="15" Height="10" Padding="0" Click="DecreaseTime"
+                        BorderThickness="0"
+                        Background="Transparent"
+                        PreviewMouseDown="DecreaseTime_PreviewMouseDown" 
+                        PreviewMouseUp="DecreaseTime_PreviewMouseUp">
+
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+                                            <Grid>
+                                                <Path x:Name="ArrowPath" Data="M 0 0 L 7 7 L 14 0" 
+                                      Stroke="DarkGray" StrokeThickness="0" Fill="DarkGray"
+                                      VerticalAlignment="Center" HorizontalAlignment="Center" Width="14" Height="7"/>
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ArrowPath" Property="Fill" Value="White"/>
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="ArrowPath" Property="Fill" Value="DimGray"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+
+            <Icon:PackIconMaterial Kind="ClockOutline"
+                               Width="19"
+                               Height="19"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Margin="0 0 5 0"
+                               Foreground="DarkGray"/>
+        </Grid>
+    </Border>
+</UserControl>

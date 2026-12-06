@@ -1,0 +1,108 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.MVVM.View.Modal.EditBrandFormView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Modal"
+             mc:Ignorable="d" 
+             d:DesignHeight="320" d:DesignWidth="600"
+             Background="Transparent">
+
+    <Grid>
+        <Border Background="#272537"
+                BorderThickness="0">
+
+            <Grid>
+                <!-- 3 Rows -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title -->
+                <TextBlock Grid.Row="0"
+                           Style="{StaticResource TitleTextFormStyle}"
+                           Text="Редагувати марку авто"/>
+
+                <!-- Input form -->
+                <Grid Grid.Row="1"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Text form -->
+                    <StackPanel Grid.Column="0"
+                                Orientation="Vertical"
+                                HorizontalAlignment="Left">
+
+                        <TextBlock Style="{StaticResource TextFormStyle}"
+                                   Text="Назва"/>
+
+                        <TextBlock Style="{StaticResource TextFormStyle}"
+                                   Text="Країна"/>
+
+                        <TextBlock Style="{StaticResource TextFormStyle}"
+                                   Text="Веб-сайт"/>
+
+                    </StackPanel>
+
+                    <!-- Text box form -->
+                    <StackPanel Grid.Column="1"
+                                Orientation="Vertical">
+
+                        <Border Grid.Column="1"
+                            Style="{StaticResource BorderTextBoxFormStyle}">
+
+                            <TextBox Style="{StaticResource TextBoxFormStyle}"
+                                     Text="{Binding BrandName}"/>
+
+                        </Border>
+
+                        <Border Grid.Column="1"
+                            Style="{StaticResource BorderTextBoxFormStyle}">
+
+                            <TextBox Style="{StaticResource TextBoxFormStyle}"
+                                     Text="{Binding Country}"/>
+
+                        </Border>
+
+                        <Border Grid.Column="1"
+                            Style="{StaticResource BorderTextBoxFormStyle}">
+
+                            <TextBox Style="{StaticResource TextBoxFormStyle}"
+                                     Text="{Binding Website}"/>
+
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <Button Style="{StaticResource EditFormButtonStyle}"
+                        Command="{Binding EditBrandCommand}"/>
+
+                    <Button Style="{StaticResource CancelFormButtonStyle}"
+                        Command="{Binding CancelEditCommand}"/>
+
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+        <!-- Overlay for message window -->
+        <Grid x:Name="Overlay"
+              Background="Black"
+              Opacity="0.4"
+              Visibility="{Binding IsOverlayVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+        </Grid>
+    </Grid>
+</UserControl>

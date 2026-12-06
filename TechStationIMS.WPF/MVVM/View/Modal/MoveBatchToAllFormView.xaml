@@ -1,0 +1,102 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.MVVM.View.Modal.MoveBatchToAllFormView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Modal"
+             mc:Ignorable="d" 
+                      d:DesignHeight="280" d:DesignWidth="600"
+         Background="Transparent">
+
+    <Grid>
+        <Border Background="#272537"
+        BorderThickness="0">
+
+            <Grid>
+                <!-- 3 Rows -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title -->
+                <TextBlock Grid.Row="0"
+                           Style="{StaticResource TitleTextFormStyle}"
+                           Text="Розмістити запчастини у будь-якій зоні"/>
+
+                <!-- Input form -->
+                <Grid Grid.Row="1"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Text form -->
+                    <StackPanel Grid.Column="0"
+                        Orientation="Vertical"
+                        HorizontalAlignment="Left">
+
+                        <TextBlock Style="{StaticResource TextFormStyle}"
+                           Text="Кількість"/>
+
+                        <TextBlock Style="{StaticResource TextFormStyle}"
+                           Text="Комірка"/>
+
+                    </StackPanel>
+
+                    <!-- Text box form -->
+                    <StackPanel Grid.Column="1"
+                        Orientation="Vertical">
+
+                        <Border Grid.Column="1"
+                    Style="{StaticResource BorderTextBoxFormStyle}">
+
+                            <TextBox Style="{StaticResource TextBoxFormStyle}"
+                             Text="{Binding BatchQuantity}"/>
+
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource BorderTextBoxFormStyle}">
+                            <ComboBox ItemsSource="{Binding Cells}"
+                              SelectedValue="{Binding SelectedCell}"
+                              Text="{Binding SelectedCell}">
+
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Cell_code}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+                    <Button Style="{StaticResource MoveFormButtonStyle}"
+                        Command="{Binding MoveBatchToAllCommand}"/>
+
+                    <Button Style="{StaticResource CancelFormButtonStyle}"
+                        Command="{Binding CancelMoveCommand}"/>
+
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+        <!-- Overlay for message window -->
+        <Grid x:Name="Overlay"
+          Background="Black"
+          Opacity="0.4"
+          Visibility="{Binding IsOverlayVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+        </Grid>
+    </Grid>
+</UserControl>

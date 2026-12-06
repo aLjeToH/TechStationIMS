@@ -1,0 +1,303 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.MVVM.View.Warehouse.PartBatchesTableView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Warehouse"
+             xmlns:Icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+
+    <Grid>
+        <!-- 3 rows -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Batch buttons -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Grid.Row="0">
+
+            <Button Style="{StaticResource OpenMoveBatchToAllFormButtonStyle}"
+                    Command="{Binding OpenMoveBatchToAllFormCommand}"
+                    ToolTip="Розмістити запчастини в будь-яку комірку"/>
+
+            <Button Style="{StaticResource OpenMoveBatchFormButtonStyle}"
+                    Command="{Binding OpenMoveBatchFormCommand}"
+                    ToolTip="Розмістити запчастини в відповідну категорії комірку"/>
+
+            <Button Style="{StaticResource AutoMoveBatchButtonStyle}"
+                    Command="{Binding AutoMoveBatchCommand}"
+                    ToolTip="Автоматично розмістити всі запчастини по коміркам"/>
+
+            <Button Style="{StaticResource ViewInvoiceButtonStyle}"
+                    Command="{Binding ViewInvoiceCommand}"
+                    ToolTip="Переглянути накладну партії запчастини"/>
+
+        </StackPanel>
+
+        <!-- Filter batches -->
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+
+            <TextBlock Style="{StaticResource FilterTextStyle}"/>
+
+            <Border CornerRadius="10"
+                    Background="#353340"
+                    Width="200" Height="30"
+                    HorizontalAlignment="Right">
+
+                <Grid>
+                    <TextBox Style="{StaticResource FilterTextBoxStyle}"
+                             Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <Icon:PackIconMaterial Grid.Row="1"
+                                           Kind="Magnify"
+                                           Foreground="DarkGray"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Center"
+                                           Height="17"
+                                           Width="17"
+                                           Margin="5 0 0 0"/>
+
+                    <Button Style="{StaticResource ClearFilterButtonStyle}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding ClearFilterCommand}"
+                            Margin="0 0 5 0"/>
+
+                </Grid>
+            </Border>
+
+            <Button Style="{StaticResource FilterButtonStyle}"
+                    Command="{Binding ToggleFilterPanelCommand}"/>
+
+        </StackPanel>
+
+        <!-- Text if not found -->
+        <TextBlock Grid.Row="2"
+                   Text="Не знайдено партій"
+                   Foreground="White"
+                   FontSize="16"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+        <!-- DataGrid and filter panel-->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="{Binding FilterPanelWidth}"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- DataGrid -->
+            <DataGrid Grid.Column="0"
+                      Style="{DynamicResource DataGridStyle}"
+                      ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}"
+                      RowStyle="{DynamicResource DataGridRowStyle}"
+                      CellStyle="{DynamicResource DataGridCellStyle}"
+                      SelectedItem="{Binding SelectedBatch}"
+                      ItemsSource="{Binding Batches}"
+                      Opacity="0"
+                      Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
+
+                <DataGrid.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1"
+                                     Duration="0:0:0.5" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </DataGrid.Triggers>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Код партії"
+                                        Width="*"
+                                        Binding="{Binding Batch_code}"/>
+
+                    <DataGridTextColumn Header="Артикул"
+                                        Width="1.2*"
+                                        Binding="{Binding SKU_code}"/>
+
+                    <DataGridTextColumn Header="Запчастина"
+                                        Width="1.5*"
+                                        Binding="{Binding Part_name}"/>
+
+                    <DataGridTextColumn Header="Дата поставки"
+                                        Width="*"
+                                        Binding="{Binding Delivery_date, StringFormat=\{0:yyyy-MM-dd\}}"/>
+
+                    <DataGridTextColumn Header="В наявності"
+                                        Width="*"
+                                        Binding="{Binding Current_batch_quantity}"/>
+
+                    <DataGridTextColumn Header="Не розподілено"
+                                        Width="*"
+                                        Binding="{Binding Unallocated_batch_quantity}"/>
+
+                    <DataGridTextColumn Header="Поставлено"
+                                        Width="*"
+                                        Binding="{Binding Arrival_quantity}"/>
+
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Filter Panel -->
+            <Border Grid.Column="1"
+                    Margin="15 0 0 0"
+                    Background="#353340"
+                    Width="{Binding FilterPanelWidth}"
+                    CornerRadius="15 0 0 15">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Margin="0 0 15 0"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        
+                        <!-- Filter parameters -->
+                        <StackPanel Margin="0 5 0 0">
+
+                            <!-- Filter by Unallocated_batch_quantity > 0 || == 0 -->
+                            <TextBlock Style="{StaticResource MultipleFilterTextStyle}"
+                                       Text="Нерозподілені запчастини"
+                                       TextWrapping="Wrap"/>
+
+                            <CheckBox Content="Є"
+                                      IsChecked="{Binding IsUnallocatedBatchNonZero}"
+                                      Style="{StaticResource CustomCheckBoxStyle}"/>
+                            <CheckBox Content="Немає"
+                                      IsChecked="{Binding IsUnallocatedBatchZero}"
+                                      Style="{StaticResource CustomCheckBoxStyle}"/>
+
+                            <!-- Filter by Current_batch_quantity > 0 || == 0 -->
+                            <TextBlock Style="{StaticResource MultipleFilterTextStyle}"
+                                       Text="Наявні запчастини"
+                                       TextWrapping="Wrap"/>
+
+                            <CheckBox Content="Є"
+                                      IsChecked="{Binding IsCurrentBatchNonZero}"
+                                      Style="{StaticResource CustomCheckBoxStyle}"/>
+                            <CheckBox Content="Немає"
+                                      IsChecked="{Binding IsCurrentBatchZero}"
+                                      Style="{StaticResource CustomCheckBoxStyle}"/>
+
+                            <!-- Filter by date -->
+                            <TextBlock Style="{StaticResource MultipleFilterTextStyle}"
+                                   Text="Дата поставки"/>
+
+                            <!-- Filter by single date -->
+                            <TextBlock Text="Точна дата"
+                                   Style="{StaticResource MultipleFilterSecondTextStyle}"/>
+
+                            <StackPanel Orientation="Horizontal"
+                                    Margin="0 5 0 0">
+
+                                <Grid>
+                                    <DatePicker CalendarStyle="{DynamicResource DatePickerCalendarStyle}"
+                                            Style="{DynamicResource DatePickerStyle}"
+                                            SelectedDate="{Binding SelectedSingleDate, UpdateSourceTrigger=PropertyChanged}"
+                                            Margin="20 0 0 0 "/>
+
+                                    <Button Style="{StaticResource ClearDateButtonStyle}"
+                                        HorizontalAlignment="Left"
+                                        Command="{Binding ClearSingleDateCommand}"
+                                        Margin="127 0 0 0"/>
+
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Filter by start/finish date -->
+                            <TextBlock Text="Проміжок дат"
+                                   Style="{StaticResource MultipleFilterSecondTextStyle}"/>
+
+                            <StackPanel Orientation="Horizontal"
+                                    Margin="0 5">
+
+                                <TextBlock Text="З"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource MultipleFilterDateTextStyle}"
+                                       Width="20"/>
+
+                                <Grid>
+                                    <DatePicker CalendarStyle="{DynamicResource DatePickerCalendarStyle}"
+                                            Style="{DynamicResource DatePickerStyle}"
+                                            SelectedDate="{Binding SelectedStartDate, UpdateSourceTrigger=PropertyChanged}"
+                                            Margin="10 0 0 0 "/>
+
+                                    <Button Style="{StaticResource ClearDateButtonStyle}"
+                                        HorizontalAlignment="Left"
+                                        Command="{Binding ClearStartDateCommand}"
+                                        Margin="117 0 0 0"/>
+
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal"
+                                    Margin="0 5 0 0">
+
+                                <TextBlock Text="По"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Style="{StaticResource MultipleFilterDateTextStyle}"
+                                       Width="20"/>
+
+                                <Grid>
+                                    <DatePicker CalendarStyle="{DynamicResource DatePickerCalendarStyle}"
+                                            Style="{DynamicResource DatePickerStyle}"
+                                            SelectedDate="{Binding SelectedFinishDate, UpdateSourceTrigger=PropertyChanged}"
+                                            Margin="10 0 0 0 "/>
+
+                                    <Button Style="{StaticResource ClearDateButtonStyle}"
+                                        HorizontalAlignment="Left"
+                                        Command="{Binding ClearFinishDateCommand}"
+                                        Margin="117 0 0 0"/>
+
+                                </Grid>
+                            </StackPanel>
+
+                            <!-- Filter error message -->
+                            <TextBlock Style="{StaticResource MultipleFilterTextStyle}"
+                                   Margin="30 5"
+                                   Text="{Binding FilterErrorMessage}"
+                                   TextWrapping="Wrap"
+                                   Foreground="#ffa9a3"/>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                    
+                    <!-- Filter buttons -->
+                    <Grid Margin="0 10 0 10"
+                          Grid.Row="1">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0"
+                                Command="{Binding FilterBatchesCommand}"
+                                Style="{StaticResource MultipleFilterApplyButtonStyle}"/>
+
+                        <Button Grid.Column="1"
+                                Command="{Binding CancelFilterBatchesCommand}"
+                                Style="{StaticResource MultipleFilterRemoveButtonStyle}"/>
+
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

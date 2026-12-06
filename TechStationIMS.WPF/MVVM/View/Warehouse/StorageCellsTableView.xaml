@@ -1,0 +1,261 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.MVVM.View.Warehouse.StorageCellsTableView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Warehouse"
+             xmlns:Icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid>
+        <!-- 3 rows -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cell buttons -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Grid.Row="0">
+
+            <Button Style="{StaticResource OpenMoveBatchBetweenCellsFormButtonStyle}"
+                    Command="{Binding OpenMoveBatchBetweenCellsFormCommand}"
+                    ToolTip="Перемістити запчастини іншу комірку"/>
+
+            <Button Style="{StaticResource OpenAddFormButtonStyle}"
+                    Command="{Binding OpenAddCellFormCommand}"/>
+
+            <Button Style="{StaticResource OpenEditFormButtonStyle}"
+                    Command="{Binding OpenEditCellFormCommand}"/>
+
+            <Button Style="{StaticResource OpenDeleteFormButtonStyle}"
+                    Command="{Binding OpenDeleteCellFormCommand}"/>
+
+        </StackPanel>
+
+        <!-- Filter -->
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+
+            <TextBlock Style="{StaticResource FilterTextStyle}"/>
+
+            <Border CornerRadius="10"
+                    Background="#353340"
+                    Width="200" Height="30"
+                    HorizontalAlignment="Right">
+
+                <Grid>
+                    <TextBox Style="{StaticResource FilterTextBoxStyle}"
+                             Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <Icon:PackIconMaterial Grid.Row="1"
+                                           Kind="Magnify"
+                                           Foreground="DarkGray"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Center"
+                                           Height="17"
+                                           Width="17"
+                                           Margin="5 0 0 0"/>
+
+                    <Button Style="{StaticResource ClearFilterButtonStyle}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding ClearFilterCommand}"
+                            Margin="0 0 5 0"/>
+
+                </Grid>
+            </Border>
+
+            <Button Style="{StaticResource FilterButtonStyle}"
+                    Command="{Binding ToggleFilterPanelCommand}"/>
+            
+        </StackPanel>
+
+        <!-- Text if not found -->
+        <TextBlock Grid.Row="2"
+                   Text="Не знайдено комірок складу"
+                   Foreground="White"
+                   FontSize="16"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+        <!-- DataGrid and filter panel-->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="{Binding FilterPanelWidth}"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- DataGrid -->
+            <DataGrid Grid.Column="0"
+                  Style="{DynamicResource DataGridStyle}"
+                  ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}"
+                  RowStyle="{DynamicResource DataGridRowStyle}"
+                  CellStyle="{DynamicResource DataGridCellStyle}"
+                  SelectedItem="{Binding SelectedCell}"
+                  ItemsSource="{Binding Cells}"
+                  Opacity="0"
+                  Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
+
+                <DataGrid.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1"
+                                     Duration="0:0:0.5" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </DataGrid.Triggers>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Код"
+                                    Width="*"
+                                    Binding="{Binding Cell_code}"/>
+
+                    <DataGridTextColumn Header="Зона складу"
+                                    Width="*"
+                                    Binding="{Binding Zone_name}"/>
+
+                    <DataGridTextColumn Header="Місткість"
+                                    Width="*"
+                                    Binding="{Binding Max_capacity}"/>
+
+                    <DataGridTextColumn Header="Рівень заповнення"
+                                    Width="*"
+                                    Binding="{Binding Current_capacity}"/>
+
+                </DataGrid.Columns>
+
+                <DataGrid.RowDetailsTemplate>
+                    <DataTemplate>
+                        <Border Background="#696678"
+                            Margin="5"
+                            CornerRadius="5">
+
+                            <!-- Animation -->
+                            <Border.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <!-- Анімація плавної появи -->
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                             From="0" To="1"
+                                             Duration="0:0:0.3"/>
+                                            <!-- Анімація розгортання висоти -->
+                                            <DoubleAnimation Storyboard.TargetProperty="MaxHeight"
+                                             From="0" To="500"
+                                             Duration="0:0:0.5"
+                                             FillBehavior="HoldEnd"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Border.Triggers>
+
+                            <DataGrid Grid.Row="1"
+                                      AutoGenerateColumns="False"
+                                      ItemsSource="{Binding Stock_balances}"
+                                      SelectedItem="{Binding DataContext.SelectedBalance, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                      HeadersVisibility="Column"
+                                      Width="auto"
+                                      Style="{DynamicResource DetailsDataGridStyle}"
+                                      ColumnHeaderStyle="{DynamicResource DetailsDataGridColumnHeaderStyle}"
+                                      RowStyle="{DynamicResource DetailsDataGridRowStyle}"
+                                      CellStyle="{DynamicResource DetailsDataGridCellStyle}"
+                                      Margin="4"
+                                      MinHeight="0"
+                                      MaxHeight="500">
+
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Артикул"
+                                                        Width="*"
+                                                        Binding="{Binding SKU_code}"/>
+
+                                    <DataGridTextColumn Header="Назва запчастини"
+                                                    Binding="{Binding Part_name}"
+                                                    Width="2*"/>
+
+                                    <DataGridTextColumn Header="Кількість"
+                                                    Binding="{Binding Batch_cell_quantity}"
+                                                    Width="*"/>
+
+                                    <DataGridTextColumn Header="Дата поставки"
+                                                    Binding="{Binding Delivery_date, StringFormat=\{0:yyyy-MM-dd\}}"
+                                                    Width="*"/>
+
+                                    <DataGridTextColumn Header="Код партії"
+                                                    Binding="{Binding Batch_code}"
+                                                    Width="*"/>
+
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+                    </DataTemplate>
+                </DataGrid.RowDetailsTemplate>
+            </DataGrid>
+
+            <!-- Filter Panel -->
+            <Border Grid.Column="1"
+                    Margin="15 0 0 0"
+                    Background="#353340"
+                    Width="{Binding FilterPanelWidth}"
+                    CornerRadius="15 0 0 15">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Filter parameters -->
+                    <ScrollViewer Margin="0 0 15 0"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+
+                        <StackPanel Margin="0 5 10 0">
+                            <!-- Filter by zones -->
+                            <TextBlock Style="{StaticResource MultipleFilterTextStyle}"
+                                       Text="Зони складу"/>
+
+                            <ItemsControl ItemsSource="{Binding Zones}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Zone_name}"
+                                                  IsChecked="{Binding IsSelected}"
+                                                  Style="{StaticResource CustomCheckBoxStyle}"/>
+
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Filter buttons -->
+                    <Grid Margin="0 10 0 10"
+                          Grid.Row="1">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0"
+                                Command="{Binding FilterPartsCommand}"
+                                Style="{StaticResource MultipleFilterApplyButtonStyle}"/>
+
+                        <Button Grid.Column="1"
+                                Command="{Binding CancelFilterPartsCommand}"
+                                Style="{StaticResource MultipleFilterRemoveButtonStyle}"/>
+
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

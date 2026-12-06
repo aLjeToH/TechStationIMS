@@ -1,0 +1,291 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.MVVM.View.Parts.PartsTableView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Parts"
+             xmlns:Icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             xmlns:converters="clr-namespace:TechStationIMS.WPF.Converters"
+             xmlns:viewmodel="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid>
+        <!-- 3 rows -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Part buttons -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Grid.Row="0">
+
+            <Button Style="{StaticResource ViewDetailsButtonStyle}"
+                    Command="{Binding ViewDetailsCommand}"
+                    ToolTip="Перегляд запчастини на складі"/>
+
+            <Button Style="{StaticResource AddImageButtonStyle}"
+                    Command="{Binding AddImageCommand}"
+                    Visibility="{Binding IsAddImageButtonVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+                    ToolTip="Додати зображення для запчастини"/>
+
+            <Button Style="{StaticResource OpenAddFormButtonStyle}"
+                    Command="{Binding OpenAddPartFormCommand}"
+                    Visibility="{Binding IsAddButtonVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+                    ToolTip="Додати нову запчастину"/>
+
+            <Button Style="{StaticResource OpenEditFormButtonStyle}"
+                    Command="{Binding OpenEditPartFormCommand}"
+                    Visibility="{Binding IsEditButtonVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+                    ToolTip="Редагувати запчастину"/>
+
+            <Button Style="{StaticResource OpenDeleteFormButtonStyle}"
+                    Command="{Binding OpenDeletePartFormCommand}"
+                    Visibility="{Binding IsDeleteButtonVisible, Converter={StaticResource BoolToVisibilityConverter}}"
+                    ToolTip="Видалити запчастину"/>
+
+        </StackPanel>
+
+        <!-- Filter part -->
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+
+            <TextBlock Style="{StaticResource FilterTextStyle}"/>
+
+            <Border CornerRadius="10"
+                    Background="#353340"
+                    Width="200" Height="30"
+                    HorizontalAlignment="Right">
+
+                <Grid>
+                    <TextBox Style="{StaticResource FilterTextBoxStyle}"
+                             Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <Icon:PackIconMaterial Grid.Row="1"
+                                           Kind="Magnify"
+                                           Foreground="DarkGray"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Center"
+                                           Height="17"
+                                           Width="17"
+                                           Margin="5 0 0 0"/>
+
+                    <Button Style="{StaticResource ClearFilterButtonStyle}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding ClearFilterCommand}"
+                            Margin="0 0 5 0"/>
+
+                </Grid>
+            </Border>
+
+            <Button Style="{StaticResource FilterButtonStyle}"
+                    Command="{Binding ToggleFilterPanelCommand}"/>
+            
+        </StackPanel>
+
+        <!-- Text if not found -->
+        <TextBlock Grid.Row="2"
+                   Text="Не знайдено запчастин"
+                   Foreground="White"
+                   FontSize="16"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+        <!-- DataGrid and filter panel-->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="{Binding FilterPanelWidth}"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- DataGrid -->
+            <DataGrid Grid.Column="0"
+                      Style="{DynamicResource DataGridStyleWithImage}"
+                      ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyleWithImage}"
+                      RowStyle="{DynamicResource DataGridRowStyleWithImage}"
+                      CellStyle="{DynamicResource DataGridCellStyleWithImage}"
+                      SelectedItem="{Binding SelectedPart}"
+                      ItemsSource="{Binding Parts}"
+                      Opacity="0"
+                      Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
+
+                <DataGrid.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1"
+                                     Duration="0:0:0.5" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </DataGrid.Triggers>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Артикул"
+                                        Width="1.5*"
+                                        Binding="{Binding SKU_code}">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Назва"
+                                        Width="1.5*"
+                                        Binding="{Binding Part_name}">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Категорія"
+                                        Width="1.5*"
+                                        Binding="{Binding Category_name}">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Опис"
+                                        Width="2*"
+                                        Binding="{Binding Part_description}">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTemplateColumn Header="Фото" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding ImagePath}"
+                                       Width="100"
+                                       Height="100"
+                                       Stretch="Uniform"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Марка авто"
+                                        Width="1.2*"
+                                        Binding="{Binding Brand_name}">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Виробник"
+                                        Width="*"
+                                        Binding="{Binding Manufacturer_name}">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Filter Panel -->
+            <Border Grid.Column="1"
+                    Margin="15 0 0 0"
+                    Background="#353340"
+                    Width="{Binding FilterPanelWidth}"
+                    CornerRadius="15 0 0 15">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Filter parameters -->
+                    <ScrollViewer Margin="0 0 15 0"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        
+                        <StackPanel Margin="0 5 0 0">
+                            <!-- Filter by brands -->
+                            <TextBlock Style="{StaticResource MultipleFilterTextStyle}"
+                                       Text="Марки авто"/>
+                            
+                            <ItemsControl ItemsSource="{Binding Brands}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Brand_name}"
+                                                  IsChecked="{Binding IsSelected}"
+                                                  Style="{StaticResource CustomCheckBoxStyle}"/>
+                                        
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Filter by categories -->
+                            <TextBlock Style="{StaticResource MultipleFilterTextStyle}"
+                                       Text="Категорії запчастин"/>
+
+                            <ItemsControl ItemsSource="{Binding Categories}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Category_name}"
+                                                  IsChecked="{Binding IsSelected}"
+                                                  Style="{StaticResource CustomCheckBoxStyle}"/>
+
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Filter by manufacturers -->
+                            <TextBlock Style="{StaticResource MultipleFilterTextStyle}"
+                                       Text="Виробники запчастин"/>
+
+                            <ItemsControl ItemsSource="{Binding Manufacturers}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox Content="{Binding Manufacturer_name}"
+                                                  IsChecked="{Binding IsSelected}"
+                                                  Style="{StaticResource CustomCheckBoxStyle}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Filter buttons -->
+                    <Grid Margin="0 10 0 10"
+                          Grid.Row="1">
+                        
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0"
+                                Command="{Binding FilterPartsCommand}"
+                                Style="{StaticResource MultipleFilterApplyButtonStyle}"/>
+
+                        <Button Grid.Column="1"
+                                Command="{Binding CancelFilterPartsCommand}"
+                                Style="{StaticResource MultipleFilterRemoveButtonStyle}"/>
+                        
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,115 @@
+﻿<UserControl x:Class="TechStationIMS.WPF.MVVM.View.Warehouse.StorageZonesTableView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Warehouse"
+             xmlns:Icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid>
+        <!-- 3 rows -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Action buttons -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Grid.Row="0">
+
+            <Button Style="{StaticResource OpenAddFormButtonStyle}"
+                    Command="{Binding OpenAddZoneFormCommand}"/>
+
+            <Button Style="{StaticResource OpenEditFormButtonStyle}"
+                    Command="{Binding OpenEditZoneFormCommand}"/>
+
+            <Button Style="{StaticResource OpenDeleteFormButtonStyle}"
+                    Command="{Binding OpenDeleteZoneFormCommand}"/>
+
+        </StackPanel>
+
+        <!-- Filter -->
+        <StackPanel Grid.Row="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+
+            <TextBlock Style="{StaticResource FilterTextStyle}"/>
+
+            <Border CornerRadius="10"
+                    Background="#353340"
+                    Width="200" Height="30"
+                    HorizontalAlignment="Right">
+
+                <Grid>
+                    <TextBox Style="{StaticResource FilterTextBoxStyle}"
+                             Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <Icon:PackIconMaterial Grid.Row="1"
+                                           Kind="Magnify"
+                                           Foreground="DarkGray"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Center"
+                                           Height="17"
+                                           Width="17"
+                                           Margin="5 0 0 0"/>
+
+                    <Button Style="{StaticResource ClearFilterButtonStyle}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding ClearFilterCommand}"
+                            Margin="0 0 5 0"/>
+
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- Text if not found -->
+        <TextBlock Grid.Row="2"
+                   Text="Не знайдено складських зон"
+                   Foreground="White"
+                   FontSize="16"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+        <!-- DataGrid -->
+        <DataGrid Grid.Row="2"
+                  Style="{DynamicResource DataGridStyle}"
+                  ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle}"
+                  RowStyle="{DynamicResource DataGridRowStyle}"
+                  CellStyle="{DynamicResource DataGridCellStyle}"
+                  SelectedItem="{Binding SelectedZone}"
+                  ItemsSource="{Binding Zones}"
+                  Opacity="0"
+                  Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
+
+            <DataGrid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1"
+                                     Duration="0:0:0.5" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </DataGrid.Triggers>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Назва"
+                                    MinWidth="90"
+                                    Binding="{Binding Zone_name}"/>
+
+                <DataGridTextColumn Header="Категорії складської зони"
+                                    MinWidth="120"
+                                    Binding="{Binding Categories}"
+                                    Width="2*"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

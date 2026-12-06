@@ -1,0 +1,164 @@
+﻿<Window x:Class="TechStationIMS.WPF.MVVM.View.Windows.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TechStationIMS.WPF.MVVM.View.Windows"
+        xmlns:Icon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+        xmlns:passwordHelper="clr-namespace:TechStationIMS.WPF"
+        mc:Ignorable="d"
+        Height="400" Width="400"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <passwordHelper:PasswordHelper x:Key="PasswordHelper"/>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Window -->
+        <Border Background="#272537"
+            BorderThickness="0">
+
+            <Grid x:Name="MainContent">
+
+                <!-- 3 Rows -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="120"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="120"/>
+                </Grid.RowDefinitions>
+
+                <!-- Window control -->
+                <Border Background="#22202f"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        MouseDown="Border_MouseDown">
+
+                    <Grid Grid.Row="0"
+                          Grid.Column="0"
+                          Grid.ColumnSpan="2">
+
+                        <TextBlock Text="Stock hub"
+                                   FontSize="16"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Left"
+                                   Margin="20 0 0 0"
+                                   Foreground="Gray"/>
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right"
+                                    Margin="0 5 5 0">
+
+                            <Button Style="{StaticResource WindowMinimizeButtonStyle}"
+                                    Click="ButtonMinimize_Click"/>
+
+                            <Button Style="{StaticResource WindowCloseButtonStyle}"
+                                    Click="ButtonClose_Click"/>
+
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Row="1"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Orientation="Horizontal">
+
+                    <TextBlock Text="Авт"
+                               FontSize="32"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Foreground="White"/>
+
+                    <Icon:PackIconMaterial Kind="Cog"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"
+                                           Margin="1 7 1 0"
+                                           Height="27"
+                                           Width="27"/>
+
+                    <TextBlock Text="ризація"
+                               FontSize="32"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Foreground="White"/>
+
+                </StackPanel>
+
+                <Grid Grid.Row="2"
+                      Margin="30 0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Vertical"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Grid.Column="0">
+                        
+                        <TextBlock Style="{StaticResource TextFormStyle}"
+                                   Text="Логін"
+                                   HorizontalAlignment="Left"
+                                   FontSize="18"
+                                   Margin="0 15"/>
+
+                        <TextBlock Style="{StaticResource TextFormStyle}"
+                                   Text="Пароль"
+                                   HorizontalAlignment="Left"
+                                   FontSize="18"
+                                   Margin="0 15"/>
+                        
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Grid.Column="1">
+
+                        <Border Style="{StaticResource LoginTextBoxFormStyle}"
+                                Width="200"
+                                Grid.Column="1">
+
+                            <TextBox Style="{StaticResource UsernameTextBoxFormStyle}"
+                                     Width="190"
+                                     Text="{Binding LoginText}"/>
+
+                        </Border>
+
+                        <Border Style="{StaticResource LoginTextBoxFormStyle}"
+                                Width="200"
+                                Grid.Column="1">
+
+                            <PasswordBox Style="{StaticResource PasswordBoxFormStyle}"
+                                         Width="190"
+                                         passwordHelper:PasswordHelper.BoundPassword="{Binding PasswordText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         passwordHelper:PasswordHelper.Attach="True"/>
+
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Button Style="{StaticResource LoginButtonStyle}"
+                        Command="{Binding LoginCommand}"
+                        Grid.Row="3"/>
+
+            </Grid>
+        </Border>
+
+        <!-- Overlay for modal window -->
+        <Grid x:Name="Overlay"
+              Background="Black"
+              Opacity="0.6"
+              Visibility="Collapsed">
+            
+        </Grid>
+    </Grid>
+</Window>

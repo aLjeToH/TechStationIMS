@@ -1,0 +1,268 @@
+﻿<Application x:Class="TechStationIMS.WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TechStationIMS.WPF"
+             xmlns:converters="clr-namespace:TechStationIMS.WPF.Converters"
+             xmlns:viewModel="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel"
+             xmlns:viewModelHome="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel.Home"
+             xmlns:viewModelParts="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel.Parts"
+             xmlns:viewModelWarehouse="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel.Warehouse"
+             xmlns:viewModelReservation="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel.Reservation"
+             xmlns:viewModelInvoices="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel.Invoices"
+             xmlns:viewModelReports="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel.Reports"
+             xmlns:viewModelModal="clr-namespace:TechStationIMS.WPF.MVVM.ViewModel.Modal"
+             xmlns:viewHome="clr-namespace:TechStationIMS.WPF.MVVM.View.Home"
+             xmlns:viewParts="clr-namespace:TechStationIMS.WPF.MVVM.View.Parts"
+             xmlns:viewWarehouse="clr-namespace:TechStationIMS.WPF.MVVM.View.Warehouse"
+             xmlns:viewReservation="clr-namespace:TechStationIMS.WPF.MVVM.View.Reservation"
+             xmlns:viewInvoices="clr-namespace:TechStationIMS.WPF.MVVM.View.Invoices"
+             xmlns:viewReports="clr-namespace:TechStationIMS.WPF.MVVM.View.Reports"
+             xmlns:viewModal="clr-namespace:TechStationIMS.WPF.MVVM.View.Modal"
+             xmlns:theme="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero2">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Views -->
+            <!-- Home -->
+            <DataTemplate DataType="{x:Type viewModelHome:HomeViewModel}">
+                <viewHome:HomeView/>
+            </DataTemplate>
+            
+            <!-- Parts -->
+            <DataTemplate DataType="{x:Type viewModelParts:PartsInfoViewModel}">
+                <viewParts:PartsInfoView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelParts:PartsTableViewModel}">
+                <viewParts:PartsTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelParts:ManufacturersTableViewModel}">
+                <viewParts:ManufacturersTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelParts:BrandsTableViewModel}">
+                <viewParts:BrandsTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelParts:CategoriesTableViewModel}">
+                <viewParts:CategoriesTableView/>
+            </DataTemplate>
+
+            <!-- Warehouse -->
+            <DataTemplate DataType="{x:Type viewModelWarehouse:WarehouseInfoViewModel}">
+                <viewWarehouse:WarehouseInfoView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelWarehouse:PartStorageStockTableViewModel}">
+                <viewWarehouse:PartStorageStockTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelWarehouse:StorageZonesTableViewModel}">
+                <viewWarehouse:StorageZonesTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelWarehouse:PartBatchesTableViewModel}">
+                <viewWarehouse:PartBatchesTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelWarehouse:StorageCellsTableViewModel}">
+                <viewWarehouse:StorageCellsTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelWarehouse:PartMovementTableViewModel}">
+                <viewWarehouse:PartMovementTableView/>
+            </DataTemplate>
+
+            <!-- Reservation -->
+            <DataTemplate DataType="{x:Type viewModelReservation:PartsReservationInfoViewModel}">
+                <viewReservation:PartsReservationInfoView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelReservation:ReservedPartsTableViewModel}">
+                <viewReservation:ReservedPartsTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelReservation:PartsAwaitingIssuanceTableViewModel}">
+                <viewReservation:PartsAwaitingIssuanceTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelReservation:IssuedPartsTableViewModel}">
+                <viewReservation:IssuedPartsTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelReservation:CancelledReservationTableViewModel}">
+                <viewReservation:CancelledReservationTableView/>
+            </DataTemplate>
+
+            <!-- Invoices -->
+            <DataTemplate DataType="{x:Type viewModelInvoices:InvoicesInfoViewModel}">
+                <viewInvoices:InvoicesInfoView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelInvoices:InvoicesTableViewModel}">
+                <viewInvoices:InvoicesTableView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelInvoices:SuppliersTableViewModel}">
+                <viewInvoices:SuppliersTableView/>
+            </DataTemplate>
+
+            <!-- Reports -->
+            <DataTemplate DataType="{x:Type viewModelReports:ReportsViewModel}">
+                <viewReports:ReportsView/>
+            </DataTemplate>
+
+            <!-- Modal -->
+            <!-- Add -->
+            <DataTemplate DataType="{x:Type viewModelModal:AddPartFormViewModel}">
+                <viewModal:AddPartFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AddManufacturerFormViewModel}">
+                <viewModal:AddManufacturerFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AddBrandFormViewModel}">
+                <viewModal:AddBrandFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AddCategoryFormViewModel}">
+                <viewModal:AddCategoryFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AddStorageZoneFormViewModel}">
+                <viewModal:AddStorageZoneFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AddSupplierFormViewModel}">
+                <viewModal:AddSupplierFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AddInvoiceFormViewModel}">
+                <viewModal:AddInvoiceFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AddCellFormViewModel}">
+                <viewModal:AddCellFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AddReservationFormViewModel}">
+                <viewModal:AddReservationFormView/>
+            </DataTemplate>
+
+            <!-- Edit -->
+            <DataTemplate DataType="{x:Type viewModelModal:EditPartFormViewModel}">
+                <viewModal:EditPartFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:EditManufacturerFormViewModel}">
+                <viewModal:EditManufacturerFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:EditBrandFormViewModel}">
+                <viewModal:EditBrandFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:EditCategoryFormViewModel}">
+                <viewModal:EditCategoryFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:EditStorageZoneFormViewModel}">
+                <viewModal:EditStorageZoneFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:EditSupplierFormViewModel}">
+                <viewModal:EditSupplierFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:EditCellFormViewModel}">
+                <viewModal:EditCellFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:EditReservationStatusViewModel}">
+                <viewModal:EditReservationStatusView/>
+            </DataTemplate>
+
+            <!-- Other -->
+            <DataTemplate DataType="{x:Type viewModelModal:CreateAvailablePartsReportViewModel}">
+                <viewModal:CreateAvailablePartsReportView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:CreateOutOfStockPartsReportViewModel}">
+                <viewModal:CreateOutOfStockPartsReportView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:CreatePurchaseExpensesReportViewModel}">
+                <viewModal:CreatePurchaseExpensesReportView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:CreateSupplierDeliveryReportViewModel}">
+                <viewModal:CreateSupplierDeliveryReportView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:ExitFromUserViewModel}">
+                <viewModal:ExitFromUserView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:ExitFromApplicationViewModel}">
+                <viewModal:ExitFromApplicationView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:IssueReservedPartsViewModel}">
+                <viewModal:IssueReservedPartsView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:CancelReservationViewModel}">
+                <viewModal:CancelReservationView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:DeleteFormViewModel}">
+                <viewModal:DeleteFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:SuccessMessageViewModel}">
+                <viewModal:SuccessMessageView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:ErrorMessageViewModel}">
+                <viewModal:ErrorMessageView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:MoveBatchFormViewModel}">
+                <viewModal:MoveBatchFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:MoveBatchToAllFormViewModel}">
+                <viewModal:MoveBatchToAllFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:AutoMoveBatchFormViewModel}">
+                <viewModal:AutoMoveBatchFormView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModelModal:MoveBatchBetweenCellsFormViewModel}">
+                <viewModal:MoveBatchBetweenCellsFormView/>
+            </DataTemplate>
+
+            <!-- Converters -->
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:StringToBoolConverter x:Key="StringToBoolConverter"/>
+            <converters:NullDateToStringConverter x:Key="NullDateToStringConverter"/>
+            <converters:ContentTypeConverter x:Key="ContentTypeConverter"/>
+
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Styles -->
+                <ResourceDictionary Source="Resources/Styles/ButtonStyle.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/TextStyle.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/WindowControlButtonsStyle.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/DataGridStyle.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/ComboBoxStyle.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/CheckBoxStyle.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/DatePickerStyle.xaml"/>
+
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
